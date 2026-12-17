@@ -32,8 +32,8 @@ async function run() {
 
             // Ne joue que pendant une manche ouverte et non encore jouée localement.
             if (round.phase === 'open' && round.round_id !== lastRoundId) {
-                // La stratégie reçoit le dernier signe mémorisé.
-                const sign = chooseSign(lastSign);
+                // La stratégie reçoit le signe du boss déjà présent dans la manche, sans nouvel appel API.
+                const sign = chooseSign(round.boss_last_sign, lastSign);
 
                 await submitSign(API_URL, token, sign);
 
@@ -44,6 +44,9 @@ async function run() {
                 console.log(`[manche ${lastRoundId}] signe joué : ${sign}`);
             }
         } catch (error) {
+            if (error.message === 'Invalid sign.') {
+                console.error("Ce signe n'est pas valide.", sign);
+            }
             console.error('[erreur]', error.message);
 
             // Arrête le bot si le serveur refuse l'authentification ou l'accès.

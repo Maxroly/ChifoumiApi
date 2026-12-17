@@ -1,6 +1,6 @@
 # Stratégie du bot
 
-Le bot va se baser sur les coups du boss afin de sélectionne le "meilleur" coup possible. Le premier coup du bot est papier par défaut.
+Le bot va se baser sur les coups précédents du boss afin de sélectionner le "meilleur" coup possible. Le premier coup du bot est ciseaux par défaut.
 
 ## Voici les 3 cas possible :
 

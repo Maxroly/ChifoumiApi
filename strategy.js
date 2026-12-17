@@ -17,7 +17,7 @@ function chooseSign(bossLastSign, lastSign) {
         const sign = lastSign === 'rock' ? 'paper' : 'rock';
         return sign;
     } else {
-        const sign = 'paper';
+        const sign = 'scissors';
         return sign;
     }
 }
